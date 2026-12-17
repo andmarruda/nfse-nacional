@@ -7,3 +7,11 @@ parameters:
         - src
         - tests
     tmpDir: .phpstan.cache
+    ignoreErrors:
+        # PHPStan nao conhece a API fluente de arch() do Pest.
+        -
+            path: tests/Arquitetura/*
+            identifiers:
+                - method.notFound
+                - property.nonObject
+                - method.nonObject

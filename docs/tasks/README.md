@@ -55,7 +55,7 @@ artefato que o planejamento não conseguiu baixar.
 | T-001 | Esqueleto do pacote e CI | | feito (PHPStan só roda no CI; ver PR) |
 | T-002 | Artefatos oficiais (XSD, Swaggers v2, anexos) | **ação do Anderson** | feito, com pendências de download registradas (Swaggers v2, Anexos VI a VIII); ver PR |
 | T-003 | Roteiro de validação em produção restrita | **certificado A1** | pendente |
-| T-004 | Testes de arquitetura (FF-02) | T-001 | pendente |
+| T-004 | Testes de arquitetura (FF-02) | T-001 | feito |
 | T-005 | Configuração, ambientes e catálogo de operações (FF-01) | T-001 | pendente |
 | T-010 | Objetos de valor (FF-08) | T-001 | pendente |
 | T-011 | Certificado e emitentes por configuração (FF-09) | T-015 | pendente |
