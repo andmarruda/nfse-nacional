@@ -194,3 +194,12 @@ Exigem e-CNPJ do município e autorização do Comitê Gestor. Entram no M9, com
 | R-54 | CNC Município e CNC Consulta | `[VERIFICAR]` sem Swagger capturado |
 | R-36 a R-38 | PARAM | ver seção 5 |
 | E-04, E-05, E-13 a E-16 | Eventos de ofício e análise fiscal | ver seção 7 |
+
+## Achados da T-002 (XSD provisórios, 17/12/2026)
+
+- O pacote de produção restrita de 20/10/2026 difere do 1.01 de produção em `tiposSimples`,
+  `tiposComplexos` e `xmldsig`. Os identificadores NFS (`NFS[0-9]{9}[0-9A-Z]{14}[0-9]{27}`) e DPS
+  (`DPS[0-9]{7}(1[0-9]{14}|2[0-9A-Z]{14})[0-9]{20}`) e a chave (`[0-9]{6}[0-9A-Z]{14}[0-9]{30}`)
+  passam a aceitar CNPJ alfanumérico; no 1.01 de produção eram só dígitos. `[OFICIAL]` (XSD).
+- Continuam `[VERIFICAR]` as bases `v2` dos endpoints, o desligamento da v1 e os Swaggers v2: dependem
+  de download com certificado (Anderson).
