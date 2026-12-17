@@ -203,3 +203,22 @@ Exigem e-CNPJ do município e autorização do Comitê Gestor. Entram no M9, com
   passam a aceitar CNPJ alfanumérico; no 1.01 de produção eram só dígitos. `[OFICIAL]` (XSD).
 - Continuam `[VERIFICAR]` as bases `v2` dos endpoints, o desligamento da v1 e os Swaggers v2: dependem
   de download com certificado (Anderson).
+
+### Respostas da T-002 (fontes: páginas do portal gov.br lidas em 17/12/2026)
+
+- **Bases e docs** `[OFICIAL]` (página "APIs em produção restrita e produção"): Sefin v1.01 produção
+  `https://sefin.nfse.gov.br/SefinNacional/docs/index`; **Sefin v2 (1.02)** `https://sefin.nfse.gov.br/v2/docs/index`;
+  produção restrita `https://sefin.producaorestrita.nfse.gov.br/API/SefinNacional/docs/index`; ADN v1.01
+  `https://adn.nfse.gov.br/docs/index.html`; **ADN v2** `https://adn.nfse.gov.br/v2/docs/index.html`; ADN produção restrita
+  `https://adn.producaorestrita.nfse.gov.br/docs/index.html`. Demais APIs (`municipios`, `contribuintes`, `parametrizacao`,
+  `cnc`, `cnc/municipio`, `cnc/consulta`) existem sob `adn.nfse.gov.br` e `adn.producaorestrita.nfse.gov.br`, sem v2.
+  Só Sefin e ADN têm ambiente 2.
+- **Desligamento da v1:** o cronograma da NT 009 (atualizado em 16/12/2026) **não informa data**. Continua em aberto;
+  tratar como configuração (ADR-0004), nunca fixo no código.
+- **Releases da NT 009:** 1 e 2 sem data geral (Procurações e alternância de perfis em produção desde 31/10/2026); 3 com
+  cIndOp em produção restrita desde 27/11/2026 (vigência 01/11/2026) e Emissor Web dos fatos geradores 99.02 a 99.05 previsto
+  para 11/12/2026; **4 (Simples Nacional) em desenvolvimento, sem data**. Segundo o título da notícia de 04/12/2026, as releases 1, 2 e 3 da NT 009 entram em produção em 07/12/2026.
+- **Identificadores no 1.02** `[OFICIAL]` (XSD): NFS com 53 posições, `NFS[0-9]{9}[0-9A-Z]{14}[0-9]{22}[0-9A-Z]{4}[0-9]`.
+- **Swaggers v2:** continuam `[VERIFICAR]`; não há cópia obtenível sem certificado (ver `docs/referencia/openapi/README.md`).
+- **Paths v1:** Sefin v1 de produção e de homologação têm os mesmos paths (8 operações) dos snapshots anteriores; os demais
+  Swaggers (ADN DANFSe, ADN Município, CNC Consulta, CNC Município, CNC Recepção) agora estão versionados.

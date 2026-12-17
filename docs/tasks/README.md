@@ -53,7 +53,7 @@ artefato que o planejamento não conseguiu baixar.
 | ID | Tarefa | Depende de | Estado |
 |---|---|---|---|
 | T-001 | Esqueleto do pacote e CI | | feito (PHPStan só roda no CI; ver PR) |
-| T-002 | Artefatos oficiais (XSD, Swaggers v2, anexos) | **ação do Anderson** | parcial: XSD 1.00, 1.01 e prodrest 20/10/2026 e anexos versionados de origem provisória; faltam XSD 1.02, Swaggers v2 e data de desligamento da v1 |
+| T-002 | Artefatos oficiais (XSD, Swaggers v2, anexos) | **ação do Anderson** | feito, com pendências de download registradas (Swaggers v2, Anexos VI a VIII); ver PR |
 | T-003 | Roteiro de validação em produção restrita | **certificado A1** | pendente |
 | T-004 | Testes de arquitetura (FF-02) | T-001 | pendente |
 | T-005 | Configuração, ambientes e catálogo de operações (FF-01) | T-001 | pendente |
