@@ -2,6 +2,5 @@
 
 declare(strict_types=1);
 
-use Andmarruda\NfseNacional\Tests\TestCase;
-
-pest()->extend(TestCase::class)->in('Aceitacao', 'Arquitetura', 'Fitness');
+// Os testes de comportamento são classes PHPUnit (tipagem plena para o PHPStan);
+// o Pest roda tudo e fornece apenas os testes de arquitetura (tests/Arquitetura).

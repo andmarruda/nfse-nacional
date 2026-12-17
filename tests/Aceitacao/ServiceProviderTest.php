@@ -2,12 +2,18 @@
 
 declare(strict_types=1);
 
+namespace Andmarruda\NfseNacional\Tests\Aceitacao;
+
 use Andmarruda\NfseNacional\Laravel\NfseServiceProvider;
-use Illuminate\Foundation\Application;
+use Andmarruda\NfseNacional\Tests\TestCase;
 
-it('registra o service provider no Laravel', function () {
-    /** @var Application $app */
-    $app = app();
+final class ServiceProviderTest extends TestCase
+{
+    public function test_registra_o_service_provider_no_laravel(): void
+    {
+        $app = $this->app;
 
-    expect($app->getProviders(NfseServiceProvider::class))->not->toBeEmpty();
-});
+        $this->assertNotNull($app);
+        $this->assertNotEmpty($app->getProviders(NfseServiceProvider::class));
+    }
+}
