@@ -8,3 +8,7 @@
 /phpstan.neon export-ignore
 /pint.json export-ignore
 /phpunit.xml.dist export-ignore
+
+# Artefatos oficiais: byte a byte como publicados (os hashes em PROCEDENCIA.md dependem disso)
+/resources/xsd/** -text
+/docs/referencia/** -text
