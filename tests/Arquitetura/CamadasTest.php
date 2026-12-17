@@ -61,3 +61,15 @@ arch('nucleo nao usa o modulo Municipio')
 arch('codigo de producao nao tem depuracao esquecida')
     ->expect('Andmarruda\NfseNacional')
     ->not->toUse(['dd', 'dump', 'var_dump', 'die', 'exit', 'print_r', 'ray']);
+
+arch('objetos de valor sao finais e imutaveis')
+    ->expect('Andmarruda\NfseNacional\Dominio\Valores')
+    ->toBeFinal()
+    ->toBeReadonly();
+
+arch('enums do dominio nao dependem de outras camadas alem de erros')
+    ->expect('Andmarruda\NfseNacional\Dominio\Enums')
+    ->toOnlyUse([
+        'Andmarruda\NfseNacional\Dominio\Erros',
+        'Andmarruda\NfseNacional\Dominio\Enums',
+    ]);

@@ -3,20 +3,31 @@
     "description": "Pacote Laravel para a NFS-e de padrão nacional: emissão, consulta, eventos, distribuição por NSU, parâmetros municipais e DANFSe.",
     "type": "library",
     "license": "MIT",
-    "keywords": ["nfse", "nfs-e", "nfse-nacional", "laravel", "nota-fiscal", "sefin", "adn"],
+    "keywords": [
+        "nfse",
+        "nfs-e",
+        "nfse-nacional",
+        "laravel",
+        "nota-fiscal",
+        "sefin",
+        "adn"
+    ],
     "homepage": "https://github.com/andmarruda/nfse-nacional",
     "authors": [
-        { "name": "Anderson Arruda" }
+        {
+            "name": "Anderson Arruda"
+        }
     ],
     "require": {
         "php": "^8.3",
+        "ext-curl": "*",
         "ext-dom": "*",
         "ext-libxml": "*",
         "ext-openssl": "*",
         "ext-zlib": "*",
-        "ext-curl": "*",
-        "illuminate/contracts": "^12.0|^13.0",
-        "illuminate/support": "^12.0|^13.0"
+        "brick/math": "^0.13 || ^0.14 || ^1.0",
+        "illuminate/contracts": "^12.0 || ^13.0",
+        "illuminate/support": "^12.0 || ^13.0"
     },
     "require-dev": {
         "orchestra/testbench": "^10.0|^11.0",
