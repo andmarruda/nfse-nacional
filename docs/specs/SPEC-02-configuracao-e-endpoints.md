@@ -70,8 +70,14 @@ Operacao::SefinConsultarNfse   // sefin · GET /nfse/{chaveAcesso} · R-02
 ...
 ```
 
-`ResolvedorDeEndpoint::url(Operacao, Ambiente, geracao, Emitente, array $parametros): string`
-junta a base da configuração (com sobreposição por emitente e por município) ao path.
+`ResolvedorDeEndpoint::url(Operacao, Ambiente, geracao, array $parametros = [], ?string $emitente = null, ?string $municipio = null): string`
+junta a base da configuração ao path. Precedência da base: `sobreposicoes.emitentes.<nome>`, depois
+`sobreposicoes.municipios.<codigo>`, depois `sistemas` (mesma forma: sistema → geração → ambiente → base).
+Sistema sem a geração pedida usa a `v1` (só Sefin e ADN têm `v2`). O resolvedor fica em `Aplicacao` e
+recebe o array de configuração; não lê `config()`.
+
+O catálogo marca R-52 como parte de R-51: os dois são `GET /DFe/{NSU}` no ADN Municípios. As exclusões de
+FF-01 são `GET /DANFSe` e `GET /ParametrosMunicipais` da Sefin.
 
 ## Regras
 

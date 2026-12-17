@@ -56,7 +56,7 @@ artefato que o planejamento não conseguiu baixar.
 | T-002 | Artefatos oficiais (XSD, Swaggers v2, anexos) | **ação do Anderson** | feito, com pendências de download registradas (Swaggers v2, Anexos VI a VIII); ver PR |
 | T-003 | Roteiro de validação em produção restrita | **certificado A1** | pendente |
 | T-004 | Testes de arquitetura (FF-02) | T-001 | feito |
-| T-005 | Configuração, ambientes e catálogo de operações (FF-01) | T-001 | pendente |
+| T-005 | Configuração, ambientes e catálogo de operações (FF-01) | T-001 | feito |
 | T-010 | Objetos de valor (FF-08) | T-001 | pendente |
 | T-011 | Certificado e emitentes por configuração (FF-09) | T-015 | pendente |
 | T-012 | Assinador XMLDSIG e ADR-0010 | T-011, T-013 | pendente |
