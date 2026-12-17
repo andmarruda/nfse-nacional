@@ -6,7 +6,7 @@ Cobre a camada `src/Laravel` e `src/Infra/Persistencia`. ADR-0001, ADR-0007, ADR
 
 PHP `^8.2`. Laravel: as versões maiores com suporte na data da T-001 (conferir no site do Laravel
 e no Packagist; em 12/2026 a expectativa é 11, 12 e 13). Extensões: `openssl`, `dom`, `libxml`,
-`zlib`, `bcmath`, `curl`. Testes com Pest + Orchestra Testbench.
+`zlib`, `curl`. Testes com Pest + Orchestra Testbench.
 
 ## ServiceProvider
 

@@ -1,0 +1,64 @@
+{
+    "name": "andmarruda/nfse-nacional",
+    "description": "Pacote Laravel para a NFS-e de padrão nacional: emissão, consulta, eventos, distribuição por NSU, parâmetros municipais e DANFSe.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["nfse", "nfs-e", "nfse-nacional", "laravel", "nota-fiscal", "sefin", "adn"],
+    "homepage": "https://github.com/andmarruda/nfse-nacional",
+    "authors": [
+        { "name": "Anderson Arruda" }
+    ],
+    "require": {
+        "php": "^8.3",
+        "ext-dom": "*",
+        "ext-libxml": "*",
+        "ext-openssl": "*",
+        "ext-zlib": "*",
+        "ext-curl": "*",
+        "illuminate/contracts": "^12.0|^13.0",
+        "illuminate/support": "^12.0|^13.0"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^4.0|^5.0",
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.20"
+    },
+    "autoload": {
+        "psr-4": {
+            "Andmarruda\\NfseNacional\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Andmarruda\\NfseNacional\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Andmarruda\\NfseNacional\\Laravel\\NfseServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "analisar": "phpstan analyse --memory-limit=1G",
+        "formatar": "pint",
+        "formatar:checar": "pint --test",
+        "verificar": [
+            "@formatar:checar",
+            "@analisar",
+            "@test"
+        ]
+    },
+    "config": {
+        "sort-packages": true,
+        "preferred-install": "dist",
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

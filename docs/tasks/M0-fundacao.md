@@ -7,7 +7,7 @@
 **Entregas**
 
 - `composer.json`: nome, licença, PSR-4 `Andmarruda\NfseNacional\` → `src/`, extensões
-  (`openssl`, `dom`, `libxml`, `zlib`, `bcmath`, `curl`), `illuminate/support|http|contracts`
+  (`openssl`, `dom`, `libxml`, `zlib`, `curl`), `illuminate/support|http|contracts`
   nas versões suportadas, `guzzlehttp/guzzle`. Dev: Pest, Orchestra Testbench, PHPStan
   (Larastan), Pint. `extra.laravel.providers` e alias `Nfse`.
 - Conferir no Packagist e no site do Laravel quais versões têm suporte hoje e fixar a matriz.

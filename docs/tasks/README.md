@@ -52,7 +52,7 @@ artefato que o planejamento não conseguiu baixar.
 
 | ID | Tarefa | Depende de | Estado |
 |---|---|---|---|
-| T-001 | Esqueleto do pacote e CI | | pendente |
+| T-001 | Esqueleto do pacote e CI | | feito (PHPStan só roda no CI; ver PR) |
 | T-002 | Artefatos oficiais (XSD, Swaggers v2, anexos) | **ação do Anderson** | pendente |
 | T-003 | Roteiro de validação em produção restrita | **certificado A1** | pendente |
 | T-004 | Testes de arquitetura (FF-02) | T-001 | pendente |
@@ -111,7 +111,7 @@ Nenhuma trava o início (M0 a M3 andam com os padrões abaixo), mas mudam detalh
 |---|---|---|
 | D-1 | Nome no Composer e namespace | `andmarruda/nfse-nacional`, `Andmarruda\NfseNacional`. Alternativa: `sysborg/...` |
 | D-2 | Licença | MIT |
-| D-3 | Versões mínimas | PHP 8.2; Laravel com suporte ativo na data da T-001 |
+| D-3 | Versões mínimas | PHP ^8.3 (alvo e CI até 8.5); Laravel 12 e 13; PostgreSQL 19 como alvo da persistência (T-062) |
 | D-4 | APIs de município na 1.0 ou depois | Depois (M9), ver ADR-0009 |
 | D-5 | Existe certificado A1 para testar em produção restrita? | Sem ele, tudo fica validado só contra XSD e Swagger, e os itens `[VERIFICAR]` continuam abertos |
 | D-6 | Persistência ligada por padrão? | Desligada; `nfse:instalar` pergunta |
