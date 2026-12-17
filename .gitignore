@@ -1,0 +1,11 @@
+/vendor/
+composer.lock
+composer.local.json
+composer.local.lock
+.phpunit.cache/
+.phpunit.result.cache
+.pint.cache
+.phpstan.cache/
+.idea/
+.vscode/
+.DS_Store

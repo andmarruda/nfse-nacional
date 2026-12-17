@@ -18,7 +18,7 @@ apontamentos expõe os três e monta a mensagem.
 
 **Entregas**
 
-- `Dinheiro`, `Aliquota` (bcmath; `de(string)`, `deCentavos(int)`, soma, subtração,
+- `Dinheiro`, `Aliquota` (`brick/math`; `de(string)`, `deCentavos(int)`, soma, subtração,
   multiplicação por alíquota, comparação, `formatar(casas)`).
 - `Cnpj` com suporte alfanumérico e DV; `Cpf`; `raiz()`, `formatado()`, `ehAlfanumerico()`.
 - `CodigoMunicipio`, `Competencia`, `Inscricao` (união CNPJ/CPF com o código de tipo usado nos

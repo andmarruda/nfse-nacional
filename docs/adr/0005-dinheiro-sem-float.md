@@ -1,6 +1,6 @@
 # ADR-0005: Valores monetários como decimal em texto
 
-**Situação:** aceita · **Data:** 17/12/2026
+**Situação:** aceita (a parte de `bcmath` foi substituída pelo [ADR-0012](0012-brick-math-no-lugar-de-bcmath.md)) · **Data:** 17/12/2026
 
 ## Contexto
 
