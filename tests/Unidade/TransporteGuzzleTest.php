@@ -230,7 +230,7 @@ final class TransporteGuzzleTest extends TestCase
 
     public function test_certificado_expirado_falha_antes_de_qualquer_requisicao(): void
     {
-        $teste = CertificadoDeTeste::gerar(dias: -1);
+        $teste = CertificadoDeTeste::expirado();
         $expirado = Certificado::dePfx($teste->pfx, $teste->senha);
         $chamou = false;
         $transporte = new TransporteGuzzle(handler: new MockHandler([function () use (&$chamou) {

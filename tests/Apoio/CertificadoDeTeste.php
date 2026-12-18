@@ -19,6 +19,22 @@ final class CertificadoDeTeste
         public readonly string $chavePem,
     ) {}
 
+    private static ?self $expirado = null;
+
+    /**
+     * Certificado já vencido. OpenSSL recente recusa validade negativa, então nasce com 0 dia e espera
+     * o relógio passar. Gerado uma vez por processo.
+     */
+    public static function expirado(string $senha = 'senha-de-teste-123'): self
+    {
+        if (self::$expirado === null) {
+            self::$expirado = self::gerar(senha: $senha, dias: 0);
+            sleep(2);
+        }
+
+        return self::$expirado;
+    }
+
     /**
      * @param  string  $documento  CNPJ (14) ou CPF (11), para o CN e para o OID
      * @param  bool  $comOid  inclui o OID ICP-Brasil no subjectAltName (senão só o CN)

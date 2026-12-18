@@ -174,7 +174,7 @@ final class AssinadorTest extends TestCase
 
     public function test_certificado_expirado_nao_assina(): void
     {
-        $teste = CertificadoDeTeste::gerar(dias: -1);
+        $teste = CertificadoDeTeste::expirado();
         $certificado = Certificado::dePfx($teste->pfx, $teste->senha);
 
         $this->expectException(\Andmarruda\NfseNacional\Dominio\Erros\CertificadoInvalido::class);
