@@ -61,3 +61,7 @@ houver certificado (T-003).
 
 `[VERIFICAR]` As implementações lidas divergem entre RSA-SHA1 e RSA-SHA256. A T-012 resolve isso
 lendo o manual de integração e validando em produção restrita, e registra o resultado em ADR.
+
+## A-XSD-1: TSSerieDPS do XSD 1.01 oficial tem âncoras `^…$`
+
+`TSSerieDPS` no pacote 1.01 usa `^0{0,4}\d{1,5}$`. Em XSD `^` e `$` são caracteres literais, então nenhuma série casa. Os pacotes `1.01-prodrest-*` e `1.02` usam `[0-9]{1,4}|[0-8][0-9]{4}`. O `ValidadorXsd` descarta só esse falso negativo (confere o valor sem as âncoras) e não altera o XSD oficial. `[CAMPO]`: o regex efetivo aceito pela Sefin em produção deve ser confirmado na T-003.
