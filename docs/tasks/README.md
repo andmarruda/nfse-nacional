@@ -67,7 +67,7 @@ artefato que o planejamento não conseguiu baixar.
 | T-021 | Leiaute guiado por metadados, validador XSD, leiaute 1.01 (FF-03) | T-020, T-013 | feito |
 | T-022 | Resolvedor de leiaute (FF-12) | T-021, T-005 | feito |
 | T-023 | Leitura de NFS-e e fixtures de XML (FF-05) | T-021, T-024 | pendente |
-| T-024 | Identificadores | T-010 | pendente |
+| T-024 | Identificadores | T-010 | feito |
 | T-025 | `Dps`: árvore, `campo()`, API fluente, enums | T-021, T-024 | pendente |
 | T-026 | Fixtures de DPS | T-025 | pendente |
 | T-027 | Catálogos de domínio | T-001 | pendente |

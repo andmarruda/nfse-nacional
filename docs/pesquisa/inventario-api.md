@@ -149,7 +149,7 @@ fato gerador; 4 erro de responsabilidade tributária; 5 erro de valor, dedução
 | Chave da NFS-e, leiaute 1.01 | cMun(7) + ambGer(1) + tipo inscrição(1) + inscrição(14) + nNFSe(13) + AnoMes(4) + cód. aleatório(9) + DV(1) | 50 |
 | Chave da NFS-e, leiaute 1.02 (NT 009, item 2.17) | cMun(7) + ambGer(1) + tipo inscrição(1) + inscrição(14) + nNFSe(13) + AnoMes(4) + **série da DPS(5)** + cód. aleatório(**4, alfanumérico**) + DV(1) | 50 |
 | Id da NFS-e | `NFS` + chave | 53 |
-| Id do pedido de evento | `PRE` + chave(50) + tipo do evento(6) + nPedRegEvento | até 59 |
+| Id do pedido de evento | `PRE` + chave(50) + tipo do evento(6) (o XSD fixa 56 após `PRE`; a documentação do tipo cita nPedRegEvento, mas padrão e `maxLength` 59 o excluem) | 59 |
 | Id do evento | `EVT` + chave(50) + tipo do evento(6) + nPedRegEvento(3) | até 62 |
 
 Consequência para o código: **a chave é texto de 50 caracteres, não número**. A inscrição pode ter
