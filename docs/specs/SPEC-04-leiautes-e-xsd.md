@@ -8,8 +8,7 @@ Cobre: `inventario-api.md` seção 9; ADR-0003; A-15, A-16; FF-03, FF-05, FF-06,
 
 | Pasta | Pacote | Leiaute |
 |---|---|---|
-| `1.01-20260209/` | NFSe-ESQUEMAS_XSD-v1.01-20260209 (republicado 27/07/2026) | 1.01 |
-| `1.02-<data>/` | pacote da NT 009 em produção | 1.02 |
+| `1.00/`, `1.01/`, `1.01-prodrest-<data>/`, `1.02-<data>/` | pacotes oficiais, um por pasta (ver `PROCEDENCIA.md` de cada) | 1.00, 1.01, 1.02 |
 
 Cada pasta leva um `PROCEDENCIA.md`: de onde veio, data, hash dos arquivos. Origem preferida:
 gov.br. Origem aceita enquanto o usuário não fornece o oficial: cópias em
@@ -17,7 +16,7 @@ gov.br. Origem aceita enquanto o usuário não fornece o oficial: cópias em
 
 ## Gerador de metadados
 
-`tools/gerar-leiaute <pasta-xsd> <saída.php>`, só para desenvolvimento (não entra no autoload de
+`tools/gerar-leiaute [<pasta-xsd> <saída.php>]` (sem argumentos gera `resources/leiautes/<pasta>.php` para todos os pacotes; `composer gerar-leiautes`), só para desenvolvimento (não entra no autoload de
 produção). Lê os XSD com DOM e grava um array PHP:
 
 ```php
@@ -39,6 +38,8 @@ return [
     ],
 ];
 ```
+
+Tipos de `base` vêm qualificados (`xs:string`, ou o nome de outro tipo simples); tipo anônimo vira entrada `Pai.elemento`; `max` nulo = `unbounded`; `ref` aparece como `['nome' => 'Signature', 'ref' => 'ds:Signature', ...]`; `sequence` e `choice` aninhados aparecem como `['sequencia' => ...]` e `['escolha' => ['opcoes' => ...]]`. Construção fora do suportado faz o gerador falhar.
 
 Precisa tratar: `sequence`, `choice`, `minOccurs`/`maxOccurs`, tipos anônimos, `include`,
 atributos, enumerações, `pattern`, tamanhos.

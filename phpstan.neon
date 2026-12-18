@@ -6,6 +6,7 @@ parameters:
     paths:
         - src
         - tests
+        - tools
     tmpDir: .phpstan.cache
     ignoreErrors:
         # PHPStan nao conhece a API fluente de arch() do Pest.
@@ -15,3 +16,9 @@ parameters:
                 - method.notFound
                 - property.nonObject
                 - method.nonObject
+        # Metadados de leiaute sao arvores dinamicas (SPEC-04); o teste do gerador as navega por caminho.
+        -
+            path: tests/Unidade/GeradorDeLeiauteTest.php
+            identifiers:
+                - offsetAccess.nonOffsetAccessible
+                - argument.type

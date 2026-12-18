@@ -1,0 +1,42 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// Uso: tools/gerar-leiaute                      gera resources/leiautes/<pacote>.php para todos os pacotes
+//      tools/gerar-leiaute <pasta-xsd> <saida.php>
+
+use Andmarruda\NfseNacional\Ferramentas\GeradorDeLeiaute;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+$raiz = dirname(__DIR__);
+$gerador = new GeradorDeLeiaute;
+
+if ($argc === 3) {
+    $trabalhos = [[$argv[1], $argv[2]]];
+} elseif ($argc === 1) {
+    $trabalhos = [];
+    $pacotes = glob($raiz . '/resources/xsd/*', GLOB_ONLYDIR) ?: [];
+    sort($pacotes, SORT_STRING);
+    foreach ($pacotes as $pacote) {
+        $trabalhos[] = [$pacote, $raiz . '/resources/leiautes/' . basename($pacote) . '.php'];
+    }
+} else {
+    fwrite(STDERR, "Uso: tools/gerar-leiaute [<pasta-xsd> <saida.php>]\n");
+    exit(2);
+}
+
+try {
+    foreach ($trabalhos as [$pasta, $saida]) {
+        $metadados = $gerador->gerar($pasta);
+        if (! is_dir(dirname($saida))) {
+            mkdir(dirname($saida), 0777, true);
+        }
+        file_put_contents($saida, $gerador->exportar($metadados));
+        fwrite(STDOUT, sprintf("%s: %d tipos complexos, %d simples\n", basename($saida), count($metadados['tipos']), count($metadados['simples'])));
+    }
+} catch (RuntimeException $e) {
+    fwrite(STDERR, $e->getMessage() . "\n");
+    exit(1);
+}

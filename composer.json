@@ -43,7 +43,8 @@
     },
     "autoload-dev": {
         "psr-4": {
-            "Andmarruda\\NfseNacional\\Tests\\": "tests/"
+            "Andmarruda\\NfseNacional\\Tests\\": "tests/",
+            "Andmarruda\\NfseNacional\\Ferramentas\\": "tools/"
         }
     },
     "extra": {
@@ -62,7 +63,8 @@
             "@formatar:checar",
             "@analisar",
             "@test"
-        ]
+        ],
+        "gerar-leiautes": "php tools/gerar-leiaute"
     },
     "config": {
         "sort-packages": true,

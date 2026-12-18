@@ -27,6 +27,10 @@ jobs:
           composer update --prefer-dist --no-interaction --no-progress
       - name: Formatação
         run: composer formatar:checar
+      - name: Metadados de leiaute em dia (FF-06)
+        run: |
+          composer gerar-leiautes
+          git diff --exit-code resources/leiautes
       - name: PHPStan
         run: composer analisar
       - name: Testes
