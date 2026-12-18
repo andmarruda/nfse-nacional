@@ -80,7 +80,17 @@ return [
     // ADR-0010: perfil de assinatura XML: sha1 (padrão, aceito pela Sefin em campo), sha256, sha256-exc.
     'assinatura' => ['perfil' => 'sha1'],
 
-    'http' => ['timeout' => 30, 'connect_timeout' => 10, 'tentativas' => 2, 'ca_bundle' => null],
+    // tentativas = total por requisição segura (GET/HEAD), contando a primeira.
+    // intervalo_minimo_ms: por prefixo de host. O ADN respondeu 429 em chamadas seguidas e
+    // funcionou com 6 a 8 s de intervalo (A-04, [CAMPO]).
+    'http' => [
+        'timeout' => 30,
+        'connect_timeout' => 10,
+        'tentativas' => 2,
+        'ca_bundle' => null,
+        'registrar_corpo' => false,
+        'intervalo_minimo_ms' => ['adn' => 6000],
+    ],
     'limites' => ['adn' => ['intervalo_ms' => 6000]],
     'emissao' => ['recuo_dh_emi_segundos' => 60, 'fuso' => 'America/Sao_Paulo'],
     'persistencia' => ['habilitada' => false, 'conexao' => null, 'guardar_xml' => true],

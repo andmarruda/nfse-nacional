@@ -61,7 +61,7 @@ artefato que o planejamento não conseguiu baixar.
 | T-011 | Certificado e emitentes por configuração (FF-09) | T-015 | feito |
 | T-012 | Assinador XMLDSIG e ADR-0010 | T-011, T-013 | feito |
 | T-013 | Codec e leitura segura de XML | T-015 | feito |
-| T-014 | Transporte mTLS e decoradores | T-011, T-015 | pendente |
+| T-014 | Transporte mTLS e decoradores | T-011, T-015 | feito |
 | T-015 | Hierarquia de erros | T-001 | feito |
 | T-020 | Gerador de metadados de leiaute (FF-06) | T-001 | pendente |
 | T-021 | Leiaute guiado por metadados, validador XSD, leiaute 1.01 (FF-03) | T-020, T-013 | pendente |
