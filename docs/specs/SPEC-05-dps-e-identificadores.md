@@ -22,7 +22,8 @@ contribuinte monta a NFS-e). Buscar no manual de integração.
 ## `Dps`
 
 Objeto de domínio que guarda uma **árvore de valores por caminho**, na forma canônica do leiaute
-mais novo (SPEC-04). Imutável por fora: cada método fluente devolve nova instância.
+mais novo (SPEC-04; hoje o 1.02). Os caminhos são relativos a `infDPS`; `paraArvore()` acrescenta o
+prefixo e o atributo `versao`. Imutável por fora: cada método fluente devolve nova instância.
 
 ### Método genérico
 
@@ -113,3 +114,14 @@ Lida do XML autorizado. Imutável. Expõe: `chave`, `numero`, `xml` (original, b
 - FF-08 passa.
 - Teste de propriedade: qualquer caminho de folha dos metadados do leiaute mais novo é aceito por
   `campo()` com um valor válido.
+
+## Notas da execução (T-025)
+
+- Forma canônica: 1.02 (ver T-025 em `docs/tasks`). O `Dps` vive em `Andmarruda\NfseNacional\Dps`;
+  o catálogo de caminhos conhecidos (`CatalogoDeCaminhos`) é montado dos pacotes 1.01 e 1.02.
+- `finNFSe` e `indDest` são obrigatórios no 1.02 (`finNFSe` = 0; `indDest` = 0 quando o destinatário
+  é o próprio tomador): o caso de uso de emissão os preenche se ausentes.
+- Fluentes de regime (`simplesNacional()`, `mei()`, `naoOptanteDoSimples()`) gravam
+  `regEspTrib` = 0 se ainda não houver, porque o XSD exige o campo.
+- Validação local, além dos itens acima: A-19 (ME/EPP sem retenção não informa alíquota, E0625).
+- `TSIdPedRegEvt` não inclui `nPedRegEvento` no padrão (ver inventário, seção 8).

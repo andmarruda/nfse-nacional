@@ -81,9 +81,11 @@ final class ResolvedorDeLeiauteTest extends TestCase
 
     public function test_leiaute_nao_instalado_pede_atualizacao_do_pacote(): void
     {
+        $resolvedor = new ResolvedorDeLeiaute(['producao.v2' => [['2027-01-01', '9.99']]], LeiautesInstalados::fabricas());
+
         $this->expectException(ErroDeConfiguracao::class);
         $this->expectExceptionMessage('Atualize');
-        $this->resolvedor()->para(Ambiente::Producao, 'v2', new DateTimeImmutable('2026-12-09'));
+        $resolvedor->para(Ambiente::Producao, 'v2', new DateTimeImmutable('2027-02-01'));
 
     }
 

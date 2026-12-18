@@ -79,10 +79,14 @@
 - Construtor `IbsCbs` para o grupo IBS/CBS.
 - Validação local mínima (SPEC-05).
 
-**Atenção:** até a T-028, a forma canônica da árvore é a do 1.01, porque é o único XSD em mãos.
-A T-028 troca a forma canônica para o 1.02. Para isso doer pouco: os fluentes nunca espalham
-caminhos pelo código (cada caminho aparece uma vez, em constante), e os testes afirmam o
-**XML resultante**, além do caminho.
+**Atenção (revisada na execução):** o XSD 1.02 já estava em mãos (T-002), e o grupo IBS/CBS
+mudou de forma entre 1.01 e 1.02 (`dest`, `indDest` e `finNFSe` subiram para `infDPS`; imóvel e
+condomínios foram redesenhados). Por isso a forma canônica da árvore é **a do 1.02 desde esta
+tarefa**, e não só a partir da T-028. Consequências: `LeiauteV102` (sem ajustes) nasce aqui; na
+T-028 resta dar ao `LeiauteV101` os ajustes 1.02 → 1.01 e fechar os pontos da NT 009. Cada
+caminho aparece uma vez, em constante, e os testes afirmam o **XML resultante** além do caminho.
+O `campo()` aceita o caminho que existir em qualquer leiaute conhecido (1.01 ou 1.02); o que o
+leiaute de destino não tem falha na serialização com `CampoNaoSuportadoNoLeiaute`.
 
 **Aceite**
 

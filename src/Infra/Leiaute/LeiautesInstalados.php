@@ -19,6 +19,7 @@ final class LeiautesInstalados
     {
         return [
             '1.01' => LeiauteV101::padrao(...),
+            '1.02' => LeiauteV102::padrao(...),
         ];
     }
 }
