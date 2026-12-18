@@ -1,0 +1,18 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+// Uso: tools/importar-catalogos [pasta-com-xlsx]
+//      Sem argumento usa docs/referencia/oficial/anexos. Grava resources/catalogos/*.php.
+
+use Andmarruda\NfseNacional\Ferramentas\ImportadorDeCatalogos;
+
+require __DIR__ . '/../vendor/autoload.php';
+
+$raiz = dirname(__DIR__);
+$pasta = $argv[1] ?? $raiz . '/docs/referencia/oficial/anexos';
+
+foreach ((new ImportadorDeCatalogos)->importar($pasta, $raiz . '/resources/catalogos', $raiz . '/docs/pesquisa/armadilhas.md') as $arquivo) {
+    fwrite(STDOUT, 'gerado ' . substr($arquivo, strlen($raiz) + 1) . PHP_EOL);
+}

@@ -34,7 +34,8 @@ porque a tabela embarcada pode estar atrás da oficial.
 ## Atualização
 
 `tools/importar-catalogos <pasta-com-xlsx>` converte as planilhas oficiais nos arquivos PHP. Só
-desenvolvimento. A dependência de leitura de planilha fica em `require-dev`.
+desenvolvimento. Execução (T-027): o importador usa um leitor de `.xlsx` próprio e mínimo
+(`tools/LeitorDeXlsx.php`, só `ext-zip` e SimpleXML), sem dependência nova em `require-dev`.
 
 As planilhas vêm de gov.br (o usuário fornece) ou, como origem provisória registrada no
 cabeçalho, de `rafael-negrao/nfse-nacional-service/doc/anexos/`.
@@ -44,3 +45,23 @@ cabeçalho, de `rafael-negrao/nfse-nacional-service/doc/anexos/`.
 - Importador determinístico.
 - Testes de busca e existência com amostras conhecidas.
 - Catálogos carregam sob demanda (não no boot do provider).
+
+## Notas da execução (T-027)
+
+- Arquivos gerados: `municipios`, `paises`, `servicos`, `nbs`, `indicadores_operacao`, `rejeicoes`.
+  Cada um traz no cabeçalho a planilha de origem, a versão (do nome do arquivo) e o SHA-256 dela;
+  não há data de execução, para o importador ser determinístico (há teste que regera e compara).
+- Cada item é um array com `descricao` e campos extras (`uf`, `item`/`subitem`/`desdobro`, `tipo`,
+  `local`, `regra`/`aplicacao`/`efeito`/`origem`, `armadilha`/`dica`). A classe é `Dominio\Catalogos\Tabela`
+  e `Catalogo::<nome>()` a entrega. `buscar()` e `todos()` devolvem listas com o campo `codigo`,
+  porque o PHP converte chaves como `"3543402"` em inteiro.
+- O Excel guarda o código de serviço como número: `10101` vira `010101` (6 dígitos). NBS só com os
+  códigos folha de 9 dígitos.
+- Anexo A: a coluna de sigla da UF vem preenchida só em algumas linhas; a sigla sai da tabela de
+  UFs do importador e as siglas que a planilha traz servem de conferência.
+- `indicadores_operacao` vem do Anexo C v1.01. O Anexo VII da NT 009 (v1.03.00), mais novo, ainda
+  não está no repositório: quando estiver, rodar o importador de novo.
+- `rejeicoes` junta as abas de regras de negócio dos Anexos I e II (primeira ocorrência de cada
+  código) e a dica de `docs/pesquisa/armadilhas.md` para os códigos que ela cita.
+- O aviso de código fora do catálogo na DPS (`nfse.catalogos.estrito`) entra com a camada Laravel
+  (SPEC-02/T-060); aqui só existem os catálogos.
