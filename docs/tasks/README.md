@@ -69,7 +69,7 @@ artefato que o planejamento não conseguiu baixar.
 | T-023 | Leitura de NFS-e e fixtures de XML (FF-05) | T-021, T-024 | pendente |
 | T-024 | Identificadores | T-010 | feito |
 | T-025 | `Dps`: árvore, `campo()`, API fluente, enums | T-021, T-024 | feito |
-| T-026 | Fixtures de DPS | T-025 | pendente |
+| T-026 | Fixtures de DPS | T-025 | feito |
 | T-027 | Catálogos de domínio | T-001 | pendente |
 | T-028 | Leiaute 1.02 (NT 009) | T-002, T-026 | bloqueada |
 | T-030 | Cliente Sefin: emissão e consultas | T-014, T-005 | pendente |
