@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Andmarruda\NfseNacional\Infra\Leiaute;
 
 use Andmarruda\NfseNacional\Dominio\Contratos\Leiaute;
+use Andmarruda\NfseNacional\Dominio\Enums\FormacaoDaChave;
 use Andmarruda\NfseNacional\Dominio\Erros\CampoNaoSuportadoNoLeiaute;
 use Andmarruda\NfseNacional\Dominio\Erros\ErroDeConfiguracao;
 use Andmarruda\NfseNacional\Dominio\Erros\ErroDeValidacao;
@@ -12,6 +13,8 @@ use Andmarruda\NfseNacional\Dominio\Erros\RespostaInesperada;
 use Andmarruda\NfseNacional\Dominio\Leiaute\Ajuste;
 use Andmarruda\NfseNacional\Dominio\Leiaute\ArvoreDeCampos;
 use Andmarruda\NfseNacional\Dominio\Leiaute\MetadadosDoLeiaute;
+use Andmarruda\NfseNacional\Dominio\Valores\ChaveAcesso;
+use Andmarruda\NfseNacional\Dominio\Valores\ChaveDecomposta;
 use Andmarruda\NfseNacional\Infra\Xml\LeitorXml;
 use Andmarruda\NfseNacional\Nfse;
 use DateTimeInterface;
@@ -118,6 +121,18 @@ class LeiauteGuiadoPorMetadados implements Leiaute
         }
 
         return $arvore;
+    }
+
+    public function formacaoDaChave(): FormacaoDaChave
+    {
+        return $this->versao() === '1.02' ? FormacaoDaChave::V102 : FormacaoDaChave::V101;
+    }
+
+    public function lerChave(ChaveAcesso|string $chave): ChaveDecomposta
+    {
+        $chave = $chave instanceof ChaveAcesso ? $chave : ChaveAcesso::de($chave);
+
+        return $chave->decompor($this->formacaoDaChave());
     }
 
     public function lerNfse(string $xml, array $alertas = []): Nfse

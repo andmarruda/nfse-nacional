@@ -17,3 +17,4 @@ ganha número novo; ADR antigo não é reescrito, é marcado como substituído.
 | [0010](0010-algoritmos-de-assinatura-xml.md) | Algoritmos de assinatura XML | Aceita |
 | 0011 | Motor de PDF do DANFSe | **A escrever na T-070** |
 | [0012](0012-brick-math-no-lugar-de-bcmath.md) | `brick/math` no lugar de `bcmath` | Aceita |
+| [0013](0013-forma-canonica-1-02-e-ajustes-para-1-01.md) | Forma canônica 1.02; 1.01 por ajustes | Aceita |

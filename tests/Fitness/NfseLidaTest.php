@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Andmarruda\NfseNacional\Tests\Fitness;
 
+use Andmarruda\NfseNacional\Dominio\Enums\FormacaoDaChave;
 use Andmarruda\NfseNacional\Dominio\Erros\ErroDeConfiguracao;
 use Andmarruda\NfseNacional\Dominio\Erros\RespostaInesperada;
 use Andmarruda\NfseNacional\Infra\Leiaute\DetectorDeLeiaute;
@@ -104,6 +105,38 @@ final class NfseLidaTest extends TestCase
 
         $minima = NfseSintetica::xml(DpsMinima::arvore(), LeiauteV101::padrao(), '1.01') . "\n";
         $this->assertSame($minima, file_get_contents(__DIR__ . '/../Fixtures/xml/1.01/nfse-minima.xml'));
+    }
+
+    public function test_le_o_grupo_emitRepres_do_1_02(): void
+    {
+        $xml = (string) file_get_contents(__DIR__ . '/../Fixtures/xml/1.02/nfse-01-simples-me-epp-tomador-pj.xml');
+        $comRepresentacao = str_replace('</emit><valores>', '</emit><emitRepres><indRepresentacao>1</indRepresentacao><CNPJ>11444777000161</CNPJ></emitRepres><valores>', $xml);
+        $this->assertNotSame($xml, $comRepresentacao);
+
+        $leiaute = LeiauteV102::padrao();
+        (new ValidadorXsd())->validar($comRepresentacao, $leiaute, 'NFSe');
+        $nfse = Nfse::deXml($comRepresentacao);
+
+        $this->assertSame('11444777000161', $nfse->obterTexto('emitRepres.CNPJ'));
+        $this->assertSame('1', $nfse->obterTexto('emitRepres.indRepresentacao'));
+        $this->assertSame($comRepresentacao, $nfse->xml());
+    }
+
+    public function test_le_a_chave_conforme_a_formacao_do_leiaute(): void
+    {
+        $v102 = Nfse::deXml((string) file_get_contents(__DIR__ . '/../Fixtures/xml/1.02/nfse-01-simples-me-epp-tomador-pj.xml'));
+        $v101 = Nfse::deXml((string) file_get_contents(__DIR__ . '/../Fixtures/xml/1.01/nfse-minima.xml'));
+
+        $this->assertSame(FormacaoDaChave::V102, LeiauteV102::padrao()->formacaoDaChave());
+        $this->assertSame(FormacaoDaChave::V101, LeiauteV101::padrao()->formacaoDaChave());
+        $nova = LeiauteV102::padrao()->lerChave($v102->chave());
+        $antiga = LeiauteV101::padrao()->lerChave($v101->chave()->valor());
+
+        $this->assertSame('00900', $nova->serieDps());
+        $this->assertSame('A1B2', $nova->codigoAleatorio());
+        $this->assertSame('123456789', $antiga->codigoAleatorio());
+        $this->assertNull($antiga->serieDps());
+        $this->assertSame('3550308', $nova->municipio()->codigo());
     }
 
     public function test_detector_exige_versao_no_documento(): void

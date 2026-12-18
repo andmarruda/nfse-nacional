@@ -4,8 +4,11 @@ declare(strict_types=1);
 
 namespace Andmarruda\NfseNacional\Dominio\Contratos;
 
+use Andmarruda\NfseNacional\Dominio\Enums\FormacaoDaChave;
 use Andmarruda\NfseNacional\Dominio\Leiaute\ArvoreDeCampos;
 use Andmarruda\NfseNacional\Dominio\Leiaute\MetadadosDoLeiaute;
+use Andmarruda\NfseNacional\Dominio\Valores\ChaveAcesso;
+use Andmarruda\NfseNacional\Dominio\Valores\ChaveDecomposta;
 use Andmarruda\NfseNacional\Nfse;
 
 /**
@@ -26,6 +29,12 @@ interface Leiaute
 
     /** Caminho do XSD cuja raiz é `$raiz` (`DPS`, `NFSe`, `evento`, `pedRegEvento`). */
     public function arquivoXsd(string $raiz): string;
+
+    /** Como a chave de acesso de 50 caracteres é formada neste leiaute (ela não diz de qual é). */
+    public function formacaoDaChave(): FormacaoDaChave;
+
+    /** Separa os campos da chave conforme a formação deste leiaute. */
+    public function lerChave(ChaveAcesso|string $chave): ChaveDecomposta;
 
     /** Árvore canônica → XML sem declaração e sem assinatura. */
     public function serializar(string $raiz, ArvoreDeCampos $arvore): string;
