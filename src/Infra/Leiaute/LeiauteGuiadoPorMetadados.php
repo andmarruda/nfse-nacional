@@ -13,6 +13,7 @@ use Andmarruda\NfseNacional\Dominio\Leiaute\Ajuste;
 use Andmarruda\NfseNacional\Dominio\Leiaute\ArvoreDeCampos;
 use Andmarruda\NfseNacional\Dominio\Leiaute\MetadadosDoLeiaute;
 use Andmarruda\NfseNacional\Infra\Xml\LeitorXml;
+use Andmarruda\NfseNacional\Nfse;
 use DateTimeInterface;
 use DOMDocument;
 use DOMElement;
@@ -117,6 +118,11 @@ class LeiauteGuiadoPorMetadados implements Leiaute
         }
 
         return $arvore;
+    }
+
+    public function lerNfse(string $xml, array $alertas = []): Nfse
+    {
+        return Nfse::daArvore($xml, $this->ler($xml), $this->versao(), $alertas);
     }
 
     /**

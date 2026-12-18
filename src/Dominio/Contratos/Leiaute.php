@@ -6,12 +6,13 @@ namespace Andmarruda\NfseNacional\Dominio\Contratos;
 
 use Andmarruda\NfseNacional\Dominio\Leiaute\ArvoreDeCampos;
 use Andmarruda\NfseNacional\Dominio\Leiaute\MetadadosDoLeiaute;
+use Andmarruda\NfseNacional\Nfse;
 
 /**
  * Um leiaute da NFS-e Nacional. A árvore do domínio é independente de versão; cada leiaute a
  * posiciona usando metadados do XSD mais uma lista curta de ajustes (ADR-0003).
  *
- * Os métodos de Dps, Nfse e Evento entram nas tarefas T-023 e T-025, quando esses tipos existirem.
+ * Os métodos de Evento entram na tarefa T-050, quando esse tipo existir.
  */
 interface Leiaute
 {
@@ -31,4 +32,11 @@ interface Leiaute
 
     /** XML → árvore canônica. A raiz é detectada pelo documento. */
     public function ler(string $xml): ArvoreDeCampos;
+
+    /**
+     * NFS-e autorizada a partir do XML; `xml()` devolve o documento original.
+     *
+     * @param  list<string>  $alertas
+     */
+    public function lerNfse(string $xml, array $alertas = []): Nfse;
 }
