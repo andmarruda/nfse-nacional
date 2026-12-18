@@ -15,6 +15,7 @@ NfseException (abstrata; toda exceção do pacote)
 ├── CertificadoInvalido         expirado, senha errada, formato, sem uso de cliente
 ├── RejeicaoFiscal              o fisco recusou o documento; corrigir e reenviar
 ├── AcessoNegado                401/403: certificado sem permissão sobre o recurso
+├── RequisicaoInvalida          400 numa consulta: o pedido está errado; corrigir (não é rejeição fiscal)
 ├── NaoEncontrado               404 onde não cabe devolver vazio
 ├── LimiteDeRequisicoes         429; traz retryAfter quando houver
 ├── FalhaDeTransporte           rede, timeout, 5xx; traz seguroRepetir: bool

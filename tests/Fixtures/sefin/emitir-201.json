@@ -1,0 +1,15 @@
+{
+  "tipoAmbiente": 2,
+  "versaoAplicativo": "SefinNacional_1.6.0",
+  "dataHoraProcessamento": "2026-12-01T10:00:05.9440193-03:00",
+  "idDps": "DPS355030821122233300018100900000000000000001",
+  "chaveAcesso": "355030822112223330001810000000000001261200900A1B20",
+  "nfseXmlGZipB64": "{{NFSE_GZIP_B64}}",
+  "alertas": [
+    {
+      "codigo": "A0001",
+      "descricao": "Alerta de teste sintético",
+      "complemento": "complemento do alerta"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "tipoAmbiente": 2,
+  "versaoAplicativo": "SefinNacional_1.6.0",
+  "dataHoraProcessamento": "2026-12-01T10:00:05.9440193-03:00",
+  "idDPS": "DPS355030821122233300018100900000000000000001",
+  "erros": [
+    {
+      "codigo": "E0625",
+      "descricao": "Não é permitido informar alíquota para ME/EPP sem retenção",
+      "complemento": "infDPS/valores/trib/tribMun/pAliq"
+    },
+    {
+      "codigo": "E0015",
+      "descricao": "Data de competência posterior à data de emissão"
+    },
+    {
+      "codigo": "E0008",
+      "descricao": "Data/hora de emissão posterior ao processamento",
+      "complemento": null
+    }
+  ]
+}

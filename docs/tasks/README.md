@@ -72,7 +72,7 @@ artefato que o planejamento não conseguiu baixar.
 | T-026 | Fixtures de DPS | T-025 | feito |
 | T-027 | Catálogos de domínio | T-001 | feito |
 | T-028 | Leiaute 1.02 (NT 009) | T-002, T-026 | feito |
-| T-030 | Cliente Sefin: emissão e consultas | T-014, T-005 | pendente |
+| T-030 | Cliente Sefin: emissão e consultas | T-014, T-005 | feito |
 | T-031 | Sequência de DPS | T-024 | pendente |
 | T-032 | Caso de uso de emissão, com reconciliação | T-030, T-031, T-025, T-012, T-022 | pendente |
 | T-033 | Casos de uso de consulta | T-030, T-023 | pendente |

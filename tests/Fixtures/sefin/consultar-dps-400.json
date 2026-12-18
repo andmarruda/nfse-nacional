@@ -1,0 +1,9 @@
+{
+  "tipoAmbiente": 2,
+  "versaoAplicativo": "SefinNacional_1.6.0",
+  "dataHoraProcessamento": "2026-12-01T10:00:05.9440193-03:00",
+  "erro": {
+    "codigo": "E0011",
+    "descricao": "Identificador de DPS inválido"
+  }
+}
