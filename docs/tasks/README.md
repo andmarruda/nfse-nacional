@@ -59,7 +59,7 @@ artefato que o planejamento não conseguiu baixar.
 | T-005 | Configuração, ambientes e catálogo de operações (FF-01) | T-001 | feito |
 | T-010 | Objetos de valor (FF-08) | T-001 | feito |
 | T-011 | Certificado e emitentes por configuração (FF-09) | T-015 | feito |
-| T-012 | Assinador XMLDSIG e ADR-0010 | T-011, T-013 | pendente |
+| T-012 | Assinador XMLDSIG e ADR-0010 | T-011, T-013 | feito |
 | T-013 | Codec e leitura segura de XML | T-015 | feito |
 | T-014 | Transporte mTLS e decoradores | T-011, T-015 | pendente |
 | T-015 | Hierarquia de erros | T-001 | feito |

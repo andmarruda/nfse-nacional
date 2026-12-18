@@ -77,6 +77,9 @@ return [
         'producao_restrita.v2' => [['2026-12-07', '1.02']],
     ],
 
+    // ADR-0010: perfil de assinatura XML: sha1 (padrão, aceito pela Sefin em campo), sha256, sha256-exc.
+    'assinatura' => ['perfil' => 'sha1'],
+
     'http' => ['timeout' => 30, 'connect_timeout' => 10, 'tentativas' => 2, 'ca_bundle' => null],
     'limites' => ['adn' => ['intervalo_ms' => 6000]],
     'emissao' => ['recuo_dh_emi_segundos' => 60, 'fuso' => 'America/Sao_Paulo'],

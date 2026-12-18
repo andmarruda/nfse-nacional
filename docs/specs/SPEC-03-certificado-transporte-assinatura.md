@@ -68,9 +68,8 @@ interface Assinador {
 - XMLDSIG enveloped, referência ao atributo `Id` de `infDPS` (DPS), `infPedReg` (evento) ou
   `infNFSe` (decisão judicial).
 - Sem prefixo de namespace no XML (A-15), sem declaração de entidade, sem `DOCTYPE`.
-- `[VERIFICAR]` Algoritmos de digest, assinatura e canonicalização: as referências divergem entre
-  SHA-1 e SHA-256. A T-012 decide com base no manual de integração e em teste na produção
-  restrita, e registra no ADR-0010. Implementar com os algoritmos parametrizados.
+- Algoritmos de digest, assinatura e canonicalização: decididos no ADR-0010 (padrão RSA-SHA1 + C14N, aceito pela
+  Sefin em campo; `sha256` e `sha256-exc` por `nfse.assinatura.perfil`). Pendente validar SHA-256 na T-003.
 - `verificar()` é usado nos testes e ao ler NFS-e recebida (confere que a assinatura da Sefin
   fecha), ligado por configuração.
 

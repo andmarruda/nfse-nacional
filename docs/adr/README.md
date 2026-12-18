@@ -14,6 +14,6 @@ ganha número novo; ADR antigo não é reescrito, é marcado como substituído.
 | [0007](0007-idempotencia-da-emissao.md) | Emissão idempotente pelo Id da DPS | Aceita |
 | [0008](0008-multi-emitente.md) | Vários emitentes e certificados por contrato | Aceita |
 | [0009](0009-modulo-municipio-separado.md) | APIs de município em módulo separado | Aceita |
-| 0010 | Algoritmos de assinatura XML | **A escrever na T-012** |
+| [0010](0010-algoritmos-de-assinatura-xml.md) | Algoritmos de assinatura XML | Aceita |
 | 0011 | Motor de PDF do DANFSe | **A escrever na T-070** |
 | [0012](0012-brick-math-no-lugar-de-bcmath.md) | `brick/math` no lugar de `bcmath` | Aceita |
